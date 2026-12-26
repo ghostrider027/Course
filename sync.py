@@ -221,7 +221,7 @@ def heure_locale(v):
     return t.hour * 60 + t.minute
 
 
-IGNORER = re.compile(r"(?i)(id|pk|timestamp\w*|version|uuid|offset\w*|millis\w*)$")
+IGNORER = re.compile(r"(?i)(id|pk|timestamp\w*|version|uuid|offset\w*|millis\w*|(optimal|ideal)\w*)$")
 
 
 def aplatir(o, prefixe="", sortie=None, prof=0):

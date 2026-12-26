@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: github-pages
-      url: ${{ steps.publier.outputs.page_url }}
+      url: ${{ steps.publier.outputs.page_url || steps.encore.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - id: pages
@@ -37,6 +37,13 @@ jobs:
         with:
           path: site
       - id: publier
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # Second essai si GitHub a eu un raté passager
+      - if: steps.publier.outcome == 'failure'
+        run: sleep 45
+      - id: encore
+        if: steps.publier.outcome == 'failure'
         uses: actions/deploy-pages@v5
       # Dernières courses, chiffrées pour Claude, sur la branche « partage » (sans historique)
       - continue-on-error: true
