@@ -1,0 +1,38 @@
+name: Garmin
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5,9,12,16,19,21 * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  garmin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.publier.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: python3 -m venv /tmp/py && /tmp/py/bin/pip install -q cryptography==50.0.1
+      - id: lire
+        run: /tmp/py/bin/python sync.py
+        env:
+          CLE_GARMIN: ${{ secrets.CLE_GARMIN }}
+          PHRASE_SECRETE: ${{ secrets.PHRASE_SECRETE }}
+          ADRESSE_PAGE: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publier
+        uses: actions/deploy-pages@v5
+      - if: steps.lire.outputs.probleme == 'oui'
+        run: echo "Lecture incomplète, ouvre l'app pour le détail." && exit 1
