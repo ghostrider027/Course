@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 5,9,12,16,19,21 * * *"
+    - cron: "17 5-21 * * *"
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -23,6 +23,10 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
       - run: python3 -m venv /tmp/py && /tmp/py/bin/pip install -q cryptography==50.0.1
+      # Avis déjà écrits par Claude, chiffrés, sur la branche « claude »
+      - run: |
+          mkdir -p avis_claude
+          if git fetch -q --depth 1 origin claude; then git archive FETCH_HEAD | tar -x -C avis_claude; fi
       - id: lire
         run: /tmp/py/bin/python sync.py
         env:
@@ -34,5 +38,15 @@ jobs:
           path: site
       - id: publier
         uses: actions/deploy-pages@v5
+      # Dernières courses, chiffrées pour Claude, sur la branche « partage » (sans historique)
+      - continue-on-error: true
+        working-directory: partage
+        env:
+          JETON: ${{ github.token }}
+        run: |
+          git init -q -b partage
+          git add dernieres.json
+          git -c user.name=garmin -c user.email=garmin@users.noreply.github.com commit -qm "Mise à jour"
+          git push -qf "https://x-access-token:${JETON}@github.com/${GITHUB_REPOSITORY}.git" partage
       - if: steps.lire.outputs.probleme == 'oui'
         run: echo "Lecture incomplète, ouvre l'app pour le détail." && exit 1

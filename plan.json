@@ -1,0 +1,999 @@
+{
+ "phases": [
+  {
+   "ti": "Fondations",
+   "tx": "Jusqu'au test 10 km du 10 janvier"
+  },
+  {
+   "ti": "Base",
+   "tx": "Du volume facile et du 5:30 par blocs"
+  },
+  {
+   "ti": "Allure 5:30",
+   "tx": "Tenir l'allure cible de plus en plus longtemps"
+  },
+  {
+   "ti": "Affûtage",
+   "tx": "Arriver frais au test"
+  }
+ ],
+ "reperes": [
+  {
+   "d": "2027-01-10",
+   "ti": "Test 10 km sous 58:00"
+  },
+  {
+   "d": "2027-03-27",
+   "ti": "Test 10 km à 5:30/km"
+  }
+ ],
+ "suite": "Semi à Bruxelles début mai : la suite du plan se calera sur sa date exacte.",
+ "semaines": [
+  {
+   "n": 6,
+   "p": 0,
+   "f": "Semaine de Noël : 20 min sans coupure à l'allure cible.",
+   "s": [
+    {
+     "d": "2026-12-23",
+     "t": "Q",
+     "km": 8,
+     "du": "≈ 50 min",
+     "ti": "8 km dont 20 min continues à 5:30",
+     "obj": "20 min sans coupure à 5:30/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**20 min à 5:30/km sans coupure** (≈ 3,6 km)",
+      "Les 5 premières minutes à 5:35, puis tu cales le 5:30. Le cardio peut monter jusqu'à 185 sur la fin",
+      "**Retour au calme** : 10 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 1,
+      "s": 1200,
+      "al": 330
+     },
+     "c": {
+      "km": 10,
+      "du": "≈ 1 h 02",
+      "ti": "10 km dont 30 min continues à 5:30",
+      "st": [
+       "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+       "**30 min à 5:30/km sans coupure** (≈ 5,5 km)",
+       "**Retour au calme** : 10 min de trot très lent, puis 5 min de marche"
+      ]
+     }
+    },
+    {
+     "d": "2026-12-26",
+     "t": "L",
+     "km": 14,
+     "du": "≈ 1 h 42",
+     "ti": "14 km facile",
+     "obj": "14 km sans dépasser 160 bpm, marche autorisée",
+     "st": [
+      "Le lendemain de Noël : aucune pression sur l'allure",
+      "**Tout sous 160 bpm**, marche autorisée",
+      "Ravito au km 8"
+     ],
+     "c": {
+      "km": 16,
+      "du": "≈ 1 h 57",
+      "ti": "16 km facile",
+      "st": [
+       "Mêmes consignes, 2 km de plus",
+       "Ravito aux km 7 et 12"
+      ]
+     }
+    }
+   ],
+   "lundi": "2026-12-21"
+  },
+  {
+   "n": 7,
+   "p": 0,
+   "f": "Pic du bloc : la plus longue sortie, avec une fin à 5:30.",
+   "s": [
+    {
+     "d": "2026-12-29",
+     "t": "F",
+     "km": 8,
+     "du": "≈ 59 min",
+     "ti": "8 km facile",
+     "obj": "8 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm"
+     ],
+     "c": {
+      "km": 9,
+      "du": "≈ 1 h 06",
+      "ti": "9 km facile",
+      "st": [
+       "Tout sous 160 bpm"
+      ]
+     }
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Q",
+     "km": 9,
+     "du": "≈ 58 min",
+     "ti": "9 km dont 2 × 3 km à 5:30",
+     "obj": "2 blocs de 3 km à 5:30/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**2 × 3 km à 5:30/km** (16:30 chacun), avec 3 min de trot entre les deux",
+      "Pars à 5:35 sur le premier kilomètre de chaque bloc",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 2,
+      "m": 3000,
+      "al": 330
+     },
+     "c": {
+      "km": 12,
+      "du": "≈ 1 h 16",
+      "ti": "12 km dont 3 × 3 km à 5:30",
+      "st": [
+       "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+       "**3 × 3 km à 5:30/km**, avec 3 min de trot entre les blocs",
+       "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+      ]
+     }
+    },
+    {
+     "d": "2027-01-03",
+     "t": "L",
+     "km": 15,
+     "du": "≈ 1 h 47",
+     "ti": "15 km, les 2 derniers à 5:30",
+     "obj": "13 km sous 160 bpm, puis 2 km à 5:30/km",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-13** sous 160 bpm, marche dès 161",
+      "**Km 14-15 à 5:30/km** : finir solide sur des jambes fatiguées",
+      "Ravito aux km 7 et 11"
+     ],
+     "fin": [
+      2,
+      "5:30"
+     ],
+     "c": {
+      "km": 17,
+      "du": "≈ 2 h 00",
+      "ti": "17 km facile",
+      "st": [
+       "Mêmes consignes, sur une distance plus longue",
+       "Ravito aux km 7, 11 et 14"
+      ]
+     }
+    }
+   ],
+   "lundi": "2026-12-28"
+  },
+  {
+   "n": 8,
+   "p": 0,
+   "rec": 1,
+   "f": "Affûtage, contrôle cardio n° 3, puis test 10 km.",
+   "s": [
+    {
+     "d": "2027-01-05",
+     "t": "F",
+     "km": 6,
+     "du": "≈ 45 min",
+     "ti": "6 km facile + test cardio n° 3",
+     "obj": "3 km à 150-155 bpm stables : comparer l'allure au dernier test",
+     "st": [
+      "**Protocole** : 1,5 km très lent, puis **3 km à 150-155 bpm stables** sur le plat, puis le reste sous 150 bpm",
+      "Note l'allure moyenne des 3 km : elle se compare à tes tests précédents",
+      "Même parcours et même heure que d'habitude, si possible"
+     ],
+     "c": null
+    },
+    {
+     "d": "2027-01-07",
+     "t": "Q",
+     "km": 5,
+     "du": "≈ 35 min",
+     "ti": "5 km dont 4 × 1 min à 5:15",
+     "obj": "4 accélérations de 1 min à 5:15/km, en gardant du jus",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**4 × 1 min à 5:15/km**, avec 2 min de trot entre chaque",
+      "Tu dois finir avec l'impression d'en avoir gardé sous le pied",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 4,
+      "s": 60,
+      "al": 315
+     },
+     "c": {
+      "km": 6,
+      "du": "≈ 40 min",
+      "ti": "6 km dont 6 × 1 min à 5:10",
+      "st": [
+       "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+       "**6 × 1 min à 5:10/km**, avec 2 min de trot entre chaque",
+       "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+      ]
+     }
+    },
+    {
+     "d": "2027-01-10",
+     "t": "T",
+     "km": 10,
+     "du": "< 58:00",
+     "ti": "Test 10 km, objectif sous 58:00",
+     "obj": "10 km sous 58:00 (bonus sous 57:00)",
+     "chrono": 3480,
+     "st": [
+      "15 min d'échauffement en trot avant de lancer le chrono",
+      "**Km 1-2 à 5:55/km**, même si c'est frustrant",
+      "**Km 3-8 à 5:45/km**",
+      "**Km 9-10** : tout ce qui reste"
+     ],
+     "c": null
+    }
+   ],
+   "lundi": "2027-01-04"
+  },
+  {
+   "n": 9,
+   "p": 1,
+   "rec": 1,
+   "f": "On digère le test, puis on relance le volume en douceur.",
+   "s": [
+    {
+     "d": "2027-01-13",
+     "t": "F",
+     "km": 6,
+     "du": "≈ 45 min",
+     "ti": "6 km facile",
+     "obj": "6 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161"
+     ],
+     "c": null
+    },
+    {
+     "d": "2027-01-15",
+     "t": "F",
+     "km": 7,
+     "du": "≈ 52 min",
+     "ti": "7 km facile",
+     "obj": "7 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": null
+    },
+    {
+     "d": "2027-01-17",
+     "t": "L",
+     "km": 12,
+     "du": "≈ 1 h 27",
+     "ti": "12 km facile",
+     "obj": "12 km sans dépasser 160 bpm",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-12** sous 160 bpm, marche dès 161",
+      "Ravito au km 8"
+     ],
+     "fin": null,
+     "c": null
+    }
+   ],
+   "lundi": "2027-01-11"
+  },
+  {
+   "n": 10,
+   "p": 1,
+   "f": "Un peu de vitesse pour que le 5:30 paraisse plus facile.",
+   "s": [
+    {
+     "d": "2027-01-19",
+     "t": "F",
+     "km": 8,
+     "du": "≈ 59 min",
+     "ti": "8 km facile",
+     "obj": "8 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": {
+      "km": 9,
+      "du": "≈ 1 h 06",
+      "ti": "9 km facile",
+      "st": [
+       "Tout sous 160 bpm",
+       "6 lignes droites de 20 s à la fin"
+      ]
+     }
+    },
+    {
+     "d": "2027-01-21",
+     "t": "Q",
+     "km": 9,
+     "du": "≈ 58 min",
+     "ti": "9 km dont 6 × 3 min à 5:10",
+     "obj": "6 blocs de 3 min à 5:05-5:15/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**6 × 3 min à 5:05-5:15/km** (≈ 580 m chacun), avec 2 min de trot entre les blocs",
+      "Le dernier bloc doit être aussi rapide que le premier. Sinon, tu t'arrêtes à 5",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 6,
+      "s": 180,
+      "al": 310
+     },
+     "c": {
+      "km": 10,
+      "du": "≈ 1 h 04",
+      "ti": "10 km dont 7 × 3 min à 5:10",
+      "st": [
+       "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+       "**7 × 3 min à 5:05-5:15/km**, avec 2 min de trot entre les blocs",
+       "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+      ]
+     }
+    },
+    {
+     "d": "2027-01-24",
+     "t": "L",
+     "km": 14,
+     "du": "≈ 1 h 41",
+     "ti": "14 km facile",
+     "obj": "14 km sans dépasser 160 bpm",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-14** sous 160 bpm, marche dès 161",
+      "Ravito aux km 7 et 12"
+     ],
+     "fin": null,
+     "c": {
+      "km": 15,
+      "du": "≈ 1 h 48",
+      "ti": "15 km facile",
+      "st": [
+       "Mêmes consignes, sur une distance plus longue",
+       "Ravito aux km 7 et 12"
+      ]
+     }
+    }
+   ],
+   "lundi": "2027-01-18"
+  },
+  {
+   "n": 11,
+   "p": 1,
+   "f": "Retour au 5:30, en blocs de 10 minutes.",
+   "s": [
+    {
+     "d": "2027-01-26",
+     "t": "F",
+     "km": 8,
+     "du": "≈ 59 min",
+     "ti": "8 km facile",
+     "obj": "8 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": {
+      "km": 9,
+      "du": "≈ 1 h 06",
+      "ti": "9 km facile",
+      "st": [
+       "Tout sous 160 bpm",
+       "6 lignes droites de 20 s à la fin"
+      ]
+     }
+    },
+    {
+     "d": "2027-01-28",
+     "t": "Q",
+     "km": 10,
+     "du": "≈ 1 h 04",
+     "ti": "10 km dont 3 × 10 min à 5:30",
+     "obj": "3 blocs de 10 min à 5:25-5:35/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**3 × 10 min à 5:30/km** (≈ 1,8 km chacun), avec 2 min 30 de trot entre les blocs",
+      "Repère : 175-185 bpm en fin de bloc. Au-delà de 188, la récup passe à 3 min",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 3,
+      "s": 600,
+      "al": 330
+     },
+     "c": {
+      "km": 11,
+      "du": "≈ 1 h 10",
+      "ti": "11 km dont 4 × 10 min à 5:30",
+      "st": [
+       "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+       "**4 × 10 min à 5:30/km**, avec 2 min 30 de trot entre les blocs",
+       "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+      ]
+     }
+    },
+    {
+     "d": "2027-01-31",
+     "t": "L",
+     "km": 15,
+     "du": "≈ 1 h 48",
+     "ti": "15 km facile",
+     "obj": "15 km sans dépasser 160 bpm",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-15** sous 160 bpm, marche dès 161",
+      "Ravito aux km 7 et 12"
+     ],
+     "fin": null,
+     "c": {
+      "km": 16,
+      "du": "≈ 1 h 55",
+      "ti": "16 km facile",
+      "st": [
+       "Mêmes consignes, sur une distance plus longue",
+       "Ravito aux km 7, 11 et 14"
+      ]
+     }
+    }
+   ],
+   "lundi": "2027-01-25"
+  },
+  {
+   "n": 12,
+   "p": 1,
+   "f": "25 minutes d'un seul tenant à l'allure cible.",
+   "s": [
+    {
+     "d": "2027-02-02",
+     "t": "F",
+     "km": 9,
+     "du": "≈ 1 h 06",
+     "ti": "9 km facile",
+     "obj": "9 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": {
+      "km": 10,
+      "du": "≈ 1 h 13",
+      "ti": "10 km facile",
+      "st": [
+       "Tout sous 160 bpm",
+       "6 lignes droites de 20 s à la fin"
+      ]
+     }
+    },
+    {
+     "d": "2027-02-04",
+     "t": "Q",
+     "km": 10,
+     "du": "≈ 1 h 03",
+     "ti": "10 km dont 25 min continues à 5:30",
+     "obj": "25 min sans coupure à 5:30/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**25 min à 5:30/km sans coupure** (≈ 4,5 km)",
+      "Les 5 premières minutes à 5:35, puis tu cales le 5:30",
+      "**Retour au calme** : 10 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 1,
+      "s": 1500,
+      "al": 330
+     },
+     "c": {
+      "km": 11,
+      "du": "≈ 1 h 09",
+      "ti": "11 km dont 30 min continues à 5:30",
+      "st": [
+       "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+       "**30 min à 5:30/km sans coupure** (≈ 5,5 km)",
+       "**Retour au calme** : 10 min de trot très lent, puis 5 min de marche"
+      ]
+     }
+    },
+    {
+     "d": "2027-02-07",
+     "t": "L",
+     "km": 16,
+     "du": "≈ 1 h 55",
+     "ti": "16 km facile",
+     "obj": "16 km sans dépasser 160 bpm",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-16** sous 160 bpm, marche dès 161",
+      "Ravito aux km 7 et 12"
+     ],
+     "fin": null,
+     "c": {
+      "km": 17,
+      "du": "≈ 2 h 02",
+      "ti": "17 km facile",
+      "st": [
+       "Mêmes consignes, sur une distance plus longue",
+       "Ravito aux km 7, 11 et 14"
+      ]
+     }
+    }
+   ],
+   "lundi": "2027-02-01"
+  },
+  {
+   "n": 13,
+   "p": 1,
+   "rec": 1,
+   "f": "Semaine allégée et test cardio n° 4 : on vérifie que la base monte.",
+   "s": [
+    {
+     "d": "2027-02-09",
+     "t": "F",
+     "km": 7,
+     "du": "≈ 52 min",
+     "ti": "7 km facile + test cardio n° 4",
+     "obj": "3 km à 150-155 bpm stables : comparer l'allure au dernier test",
+     "st": [
+      "**Protocole** : 1,5 km très lent, puis **3 km à 150-155 bpm stables** sur le plat, puis le reste sous 150 bpm",
+      "Note l'allure moyenne des 3 km : elle se compare à tes tests précédents",
+      "Même parcours et même heure que d'habitude, si possible"
+     ],
+     "c": null
+    },
+    {
+     "d": "2027-02-11",
+     "t": "Q",
+     "km": 7,
+     "du": "≈ 46 min",
+     "ti": "7 km dont 6 × 1 min à 5:00",
+     "obj": "6 accélérations de 1 min à 5:00/km, relâché",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**6 × 1 min à 5:00/km**, avec 1 min 30 de trot entre chaque",
+      "De la vitesse, pas de la fatigue : garde la foulée souple",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 6,
+      "s": 60,
+      "al": 300
+     },
+     "c": null
+    },
+    {
+     "d": "2027-02-14",
+     "t": "L",
+     "km": 12,
+     "du": "≈ 1 h 26",
+     "ti": "12 km facile",
+     "obj": "12 km sans dépasser 160 bpm",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-12** sous 160 bpm, marche dès 161",
+      "Ravito au km 8"
+     ],
+     "fin": null,
+     "c": null
+    }
+   ],
+   "lundi": "2027-02-08"
+  },
+  {
+   "n": 14,
+   "p": 2,
+   "f": "Deux fois 15 minutes, et une fin de sortie longue à l'allure semi.",
+   "s": [
+    {
+     "d": "2027-02-16",
+     "t": "F",
+     "km": 9,
+     "du": "≈ 1 h 05",
+     "ti": "9 km facile",
+     "obj": "9 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": {
+      "km": 10,
+      "du": "≈ 1 h 12",
+      "ti": "10 km facile",
+      "st": [
+       "Tout sous 160 bpm",
+       "6 lignes droites de 20 s à la fin"
+      ]
+     }
+    },
+    {
+     "d": "2027-02-18",
+     "t": "Q",
+     "km": 10,
+     "du": "≈ 1 h 03",
+     "ti": "10 km dont 2 × 15 min à 5:30",
+     "obj": "2 blocs de 15 min à 5:30/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**2 × 15 min à 5:30/km** (≈ 2,7 km chacun), avec 3 min de trot entre les deux",
+      "Le deuxième bloc à la même allure que le premier",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 2,
+      "s": 900,
+      "al": 330
+     },
+     "c": {
+      "km": 12,
+      "du": "≈ 1 h 15",
+      "ti": "12 km dont 3 × 13 min à 5:30",
+      "st": [
+       "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+       "**3 × 13 min à 5:30/km**, avec 3 min de trot entre les blocs",
+       "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+      ]
+     }
+    },
+    {
+     "d": "2027-02-21",
+     "t": "L",
+     "km": 16,
+     "du": "≈ 1 h 51",
+     "ti": "16 km, les 3 derniers à 5:45",
+     "obj": "13 km sous 160 bpm, puis 3 km à 5:45/km",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-13** sous 160 bpm, marche dès 161",
+      "**Km 14-16 à 5:45/km** : finir solide sur des jambes fatiguées",
+      "Ravito aux km 7 et 12"
+     ],
+     "fin": [
+      3,
+      "5:45"
+     ],
+     "c": null
+    }
+   ],
+   "lundi": "2027-02-15"
+  },
+  {
+   "n": 15,
+   "p": 2,
+   "f": "30 minutes continues à 5:30 : le premier gros verrou.",
+   "s": [
+    {
+     "d": "2027-02-23",
+     "t": "F",
+     "km": 9,
+     "du": "≈ 1 h 05",
+     "ti": "9 km facile",
+     "obj": "9 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": {
+      "km": 10,
+      "du": "≈ 1 h 12",
+      "ti": "10 km facile",
+      "st": [
+       "Tout sous 160 bpm",
+       "6 lignes droites de 20 s à la fin"
+      ]
+     }
+    },
+    {
+     "d": "2027-02-25",
+     "t": "Q",
+     "km": 11,
+     "du": "≈ 1 h 08",
+     "ti": "11 km dont 30 min continues à 5:30",
+     "obj": "30 min sans coupure à 5:30/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**30 min à 5:30/km sans coupure** (≈ 5,5 km)",
+      "Si l'allure passe au-dessus de 5:40 pendant plus de 2 min, tu termines en facile",
+      "**Retour au calme** : 10 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 1,
+      "s": 1800,
+      "al": 330
+     },
+     "c": {
+      "km": 12,
+      "du": "≈ 1 h 13",
+      "ti": "12 km dont 35 min continues à 5:30",
+      "st": [
+       "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+       "**35 min à 5:30/km sans coupure** (≈ 6,4 km)",
+       "**Retour au calme** : 10 min de trot très lent, puis 5 min de marche"
+      ]
+     }
+    },
+    {
+     "d": "2027-02-28",
+     "t": "L",
+     "km": 17,
+     "du": "≈ 2 h 02",
+     "ti": "17 km facile",
+     "obj": "17 km sans dépasser 160 bpm",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-17** sous 160 bpm, marche dès 161",
+      "Ravito aux km 6, 10 et 14"
+     ],
+     "fin": null,
+     "c": {
+      "km": 18,
+      "du": "≈ 2 h 09",
+      "ti": "18 km facile",
+      "st": [
+       "Mêmes consignes, sur une distance plus longue",
+       "Ravito aux km 7, 11 et 14"
+      ]
+     }
+    }
+   ],
+   "lundi": "2027-02-22"
+  },
+  {
+   "n": 16,
+   "p": 2,
+   "f": "Le pic : 9 km à 5:30 dans la semaine et 18 km le dimanche.",
+   "s": [
+    {
+     "d": "2027-03-02",
+     "t": "F",
+     "km": 9,
+     "du": "≈ 1 h 05",
+     "ti": "9 km facile",
+     "obj": "9 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": {
+      "km": 10,
+      "du": "≈ 1 h 12",
+      "ti": "10 km facile",
+      "st": [
+       "Tout sous 160 bpm",
+       "6 lignes droites de 20 s à la fin"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-04",
+     "t": "Q",
+     "km": 12,
+     "du": "≈ 1 h 13",
+     "ti": "12 km dont 3 × 3 km à 5:30",
+     "obj": "3 blocs de 3 km à 5:30/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**3 × 3 km à 5:30/km** (16:30 chacun), avec 2 min de trot entre les blocs",
+      "Si le 3e bloc passe au-dessus de 5:40, tu t'arrêtes là",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 3,
+      "m": 3000,
+      "al": 330
+     },
+     "c": null
+    },
+    {
+     "d": "2027-03-07",
+     "t": "L",
+     "km": 18,
+     "du": "≈ 2 h 08",
+     "ti": "18 km facile",
+     "obj": "18 km sans dépasser 160 bpm",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-18** sous 160 bpm, marche dès 161",
+      "Ravito aux km 6, 10 et 14"
+     ],
+     "fin": null,
+     "c": null
+    }
+   ],
+   "lundi": "2027-03-01"
+  },
+  {
+   "n": 17,
+   "p": 2,
+   "rec": 1,
+   "f": "Semaine allégée et test cardio n° 5.",
+   "s": [
+    {
+     "d": "2027-03-09",
+     "t": "F",
+     "km": 7,
+     "du": "≈ 51 min",
+     "ti": "7 km facile + test cardio n° 5",
+     "obj": "3 km à 150-155 bpm stables : comparer l'allure au dernier test",
+     "st": [
+      "**Protocole** : 1,5 km très lent, puis **3 km à 150-155 bpm stables** sur le plat, puis le reste sous 150 bpm",
+      "Note l'allure moyenne des 3 km : elle se compare à tes tests précédents",
+      "Même parcours et même heure que d'habitude, si possible"
+     ],
+     "c": null
+    },
+    {
+     "d": "2027-03-11",
+     "t": "Q",
+     "km": 7,
+     "du": "≈ 46 min",
+     "ti": "7 km dont 5 × 2 min à 5:05",
+     "obj": "5 blocs de 2 min à 5:05/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**5 × 2 min à 5:05/km**, avec 2 min de trot entre les blocs",
+      "Rapide mais relâché, sans aller chercher le maximum",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 5,
+      "s": 120,
+      "al": 305
+     },
+     "c": null
+    },
+    {
+     "d": "2027-03-14",
+     "t": "L",
+     "km": 13,
+     "du": "≈ 1 h 32",
+     "ti": "13 km facile",
+     "obj": "13 km sans dépasser 160 bpm",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-13** sous 160 bpm, marche dès 161",
+      "Ravito au km 8"
+     ],
+     "fin": null,
+     "c": null
+    }
+   ],
+   "lundi": "2027-03-08"
+  },
+  {
+   "n": 18,
+   "p": 2,
+   "f": "Répétition générale : deux fois 4 km à 5:30.",
+   "s": [
+    {
+     "d": "2027-03-16",
+     "t": "F",
+     "km": 9,
+     "du": "≈ 1 h 04",
+     "ti": "9 km facile",
+     "obj": "9 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": {
+      "km": 10,
+      "du": "≈ 1 h 11",
+      "ti": "10 km facile",
+      "st": [
+       "Tout sous 160 bpm",
+       "6 lignes droites de 20 s à la fin"
+      ]
+     }
+    },
+    {
+     "d": "2027-03-18",
+     "t": "Q",
+     "km": 12,
+     "du": "≈ 1 h 13",
+     "ti": "12 km dont 2 × 4 km à 5:30",
+     "obj": "2 blocs de 4 km à 5:30/km",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**2 × 4 km à 5:30/km** (22:00 chacun), avec 3 min de trot entre les deux",
+      "Si les deux blocs passent, le 10 km à 5:30 est à ta portée",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 2,
+      "m": 4000,
+      "al": 330
+     },
+     "c": null
+    },
+    {
+     "d": "2027-03-21",
+     "t": "L",
+     "km": 17,
+     "du": "≈ 1 h 57",
+     "ti": "17 km, les 3 derniers à 5:45",
+     "obj": "14 km sous 160 bpm, puis 3 km à 5:45/km",
+     "st": [
+      "**Km 1-2** à 7:30/km ou plus lent",
+      "**Km 3-14** sous 160 bpm, marche dès 161",
+      "**Km 15-17 à 5:45/km** : finir solide sur des jambes fatiguées",
+      "Ravito aux km 6, 10 et 14"
+     ],
+     "fin": [
+      3,
+      "5:45"
+     ],
+     "c": null
+    }
+   ],
+   "lundi": "2027-03-15"
+  },
+  {
+   "n": 19,
+   "p": 3,
+   "rec": 1,
+   "f": "Affûtage, puis test 10 km le samedi, la veille de Pâques.",
+   "s": [
+    {
+     "d": "2027-03-23",
+     "t": "F",
+     "km": 7,
+     "du": "≈ 50 min",
+     "ti": "7 km facile",
+     "obj": "7 km sous 160 bpm",
+     "st": [
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "4 lignes droites de 20 s relâchées à la fin, avec 40 s de marche entre chaque"
+     ],
+     "c": null
+    },
+    {
+     "d": "2027-03-25",
+     "t": "Q",
+     "km": 5,
+     "du": "≈ 34 min",
+     "ti": "5 km dont 4 × 1 min à 5:15",
+     "obj": "4 accélérations de 1 min à 5:15/km, en gardant du jus",
+     "st": [
+      "**Échauffement** : 10 min de trot sous 155 bpm, puis 3 accélérations progressives de 15 s",
+      "**4 × 1 min à 5:15/km**, avec 2 min de trot entre chaque",
+      "Tu dois finir avec des fourmis dans les jambes",
+      "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
+     ],
+     "blocs": {
+      "n": 4,
+      "s": 60,
+      "al": 315
+     },
+     "c": null
+    },
+    {
+     "d": "2027-03-27",
+     "t": "T",
+     "km": 10,
+     "du": "< 55:00",
+     "ti": "Test 10 km à 5:30/km",
+     "obj": "10 km sous 55:00",
+     "chrono": 3300,
+     "st": [
+      "15 min d'échauffement en trot et 3 accélérations",
+      "**Km 1-2 à 5:35/km**, en retenue",
+      "**Km 3-8 à 5:30/km**",
+      "**Km 9-10** : tout ce qui reste"
+     ],
+     "c": null
+    }
+   ],
+   "lundi": "2027-03-22"
+  }
+ ]
+}
