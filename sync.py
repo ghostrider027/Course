@@ -684,7 +684,7 @@ def main():
     SORTIE.mkdir(exist_ok=True)
     contenu = {**base, "erreur": erreur, "plan": plan, "liens": liens, "debut": DEBUT.isoformat()}
     (SORTIE / FICHIER).write_text(json.dumps(chiffrer(contenu, maitre, sel)), encoding="utf-8")
-    for f in ("index.html", "icone.png"):
+    for f in ("index.html", "app.webmanifest", "icone.png", "icone-192.png", "icone-ronde.png"):
         shutil.copy(f, SORTIE / f)
 
     partage = Path("partage")
