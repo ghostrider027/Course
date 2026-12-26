@@ -7,7 +7,7 @@ Il produit deux fichiers chiffrés :
   site/donnees.chiffre.json  toutes les données, lisibles avec la phrase secrète
   partage/dernieres.json     les dernières courses, lisibles par la tâche « Avis de Claude »
 """
-import base64, datetime as dt, glob, gzip, io, json, os, re, shutil, struct, sys, time, unicodedata
+import base64, datetime as dt, glob, gzip, io, json, math, os, re, shutil, struct, sys, time, unicodedata
 import urllib.error, urllib.parse, urllib.request, zipfile
 from pathlib import Path
 
@@ -21,6 +21,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 GARMIN = "https://personal.connectapi.garmin.com"
 JETON = "/personalapitoken-service/personal-api/personal-api-key/token"
 DEBUT = dt.date(2026, 12, 23)   # premier jour avec la montre
+METEO = "https://api.open-meteo.com/v1/forecast"
 SCHEMA = 2                      # à augmenter pour tout relire
 PAUSE = 0.35                    # secondes entre deux appels à Garmin
 TOURS = 600_000                 # PBKDF2 : ralentit quiconque voudrait deviner la phrase
@@ -317,11 +318,73 @@ def activite(a, connu):
     }
     r = {k: v for k, v in r.items() if v is not None}
     r["course"] = "running" in r["type"] and r["m"] > 0
-    for k in ("trace", "essais", "vu"):
+    for k in ("trace", "essais", "vu", "meteo"):
         if k in connu:
             r[k] = connu[k]
     r.setdefault("vu", dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
     return r
+
+
+# ---------------------------------------------------------------- météo
+def depart(a):
+    """Zone de départ arrondie à environ 1 km, début et fin (UTC). None sans GPS (tapis, salle)."""
+    la, lo, t = nombre(a, "startLatitude"), nombre(a, "startLongitude"), a.get("startTimeGMT")
+    s = premier(nombre(a, "elapsedDuration"), nombre(a, "duration"))
+    if la is None or lo is None or (la == 0 and lo == 0) or not s or not isinstance(t, str):
+        return None
+    d = dt.datetime.fromisoformat(t[:19]).replace(tzinfo=dt.timezone.utc).timestamp()
+    return round(la, 2), round(lo, 2), d, d + s
+
+
+def resumer_meteo(o, d, f):
+    """Conditions entre d et f, à partir des valeurs horaires d'Open-Meteo.
+
+    Température, humidité et vent sont instantanés ; pluie et rafales portent sur la période précédente."""
+    h = o["hourly"]
+    T = h["time"]
+
+    def instantane(cle, t):
+        for i in range(len(T) - 1):
+            if T[i] <= t <= T[i + 1] and h[cle][i] is not None and h[cle][i + 1] is not None:
+                return h[cle][i] + (h[cle][i + 1] - h[cle][i]) * (t - T[i]) / (T[i + 1] - T[i])
+        raise ValueError("heure absente")
+
+    def cumul(b, pas):
+        parts = [(v, max(0, min(f, t) - max(d, t - pas)) / pas) for t, v in zip(b["time"], b["precipitation"])]
+        utiles = [(v, p) for v, p in parts if p > 0]
+        if any(v is None for v, _ in utiles) or sum(p for _, p in utiles) * pas < (f - d) * .99:
+            return None
+        return sum(v * p for v, p in utiles)
+
+    ts = [d + (f - d) * i / 12 for i in range(13)]
+    moy = lambda cle: sum(instantane(cle, t) for t in ts) / len(ts)
+    x = y = 0
+    for t in ts:                                          # moyenne vectorielle de la direction
+        i = min(range(len(T)), key=lambda k: abs(T[k] - t))
+        a, v = math.radians(h["wind_direction_10m"][i]), h["wind_speed_10m"][i]
+        x, y = x + v * math.sin(a), y + v * math.cos(a)
+    rafales = [v for t, v in zip(T, h["wind_gusts_10m"]) if v is not None and t > d and t - 3600 < f]
+    pluie = premier(cumul(o["minutely_15"], 900) if o.get("minutely_15") else None, cumul(h, 3600))
+    r = {"temp": round(moy("temperature_2m"), 1), "ressenti": round(moy("apparent_temperature"), 1),
+         "humidite": round(moy("relative_humidity_2m")), "vent": round(moy("wind_speed_10m")),
+         "vent_de": round(math.degrees(math.atan2(x, y))) % 360,
+         "rafales": round(max(rafales)) if rafales else None, "pluie": None if pluie is None else round(pluie, 1)}
+    return {k: v for k, v in r.items() if v is not None}
+
+
+def meteo(zone):
+    la, lo, d, f = zone
+    jour = lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat()
+    q = urllib.parse.urlencode({
+        "latitude": la, "longitude": lo, "start_date": jour(d - 3600), "end_date": jour(f + 3600),
+        "timeformat": "unixtime", "timezone": "GMT", "minutely_15": "precipitation",
+        "hourly": "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,"
+                  "wind_speed_10m,wind_gusts_10m,wind_direction_10m"}, safe=",")
+    with urllib.request.urlopen(urllib.request.Request(f"{METEO}?{q}", headers={"User-Agent": "sous530/2.0"}), timeout=20) as r:
+        m = resumer_meteo(json.loads(r.read()), d, f)
+    if time.time() < f + 3 * 3600:
+        m["provisoire"] = True                            # encore une prévision : relue au passage suivant
+    return m
 
 
 def synchroniser(base, cle):
@@ -354,17 +417,30 @@ def synchroniser(base, cle):
 
         print("Lecture des activités", flush=True)
         debut_a = max(DEBUT, debut - dt.timedelta(days=4))
-        vues, i = {}, 0
+        vues, zones_depart, i = {}, {}, 0
         while True:
             lot = g.lire("/activitylist-service/activities/search/activities", start=i, limit=100,
                          startDate=debut_a.isoformat(), endDate=fin.isoformat()) or []
             for a in lot:
                 k = str(a["activityId"])
                 vues[k] = activite(a, base["activites"].get(k, {}))
+                if vues[k]["course"] and vues[k].get("meteo", {}).get("provisoire", True):
+                    try:
+                        zones_depart[k] = depart(a)
+                    except ValueError:
+                        pass
             if len(lot) < 100:
                 break
             i += 100
         base["activites"] = {**{k: c for k, c in base["activites"].items() if c["date"] < debut_a.isoformat()}, **vues}
+
+        print("Lecture de la météo", flush=True)
+        for k, zone in zones_depart.items():
+            if zone:
+                try:
+                    vues[k]["meteo"] = meteo(zone)
+                except (OSError, ValueError, KeyError, TypeError, IndexError) as e:
+                    print(f"Météo indisponible cette fois ({type(e).__name__}).", flush=True)
 
         print("Lecture des données de santé", flush=True)
 
@@ -571,6 +647,8 @@ def pour_claude(base, plan, liens, cle_app):
         f.update(km=round(c["m"] / 1000, 2), duree_s=round(c["s"]), allure_s_km=round(c["s"] / c["m"] * 1000))
         if t:
             f.update(kilometres=kilometres(t), metres_tenus_a_530=tenu(t), part_sous_160=sous(t), derive_cardiaque=derive(t))
+        if c.get("meteo"):
+            f["meteo"] = c["meteo"]
         s = seances.get(inverse.get(c["id"]))
         f["seance_prevue"] = {k: s[k] for k in ("d", "t", "km", "ti", "obj", "st", "semaine", "focus")} if s else None
         fiches.append({k: v for k, v in f.items() if v is not None or k == "seance_prevue"})
