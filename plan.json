@@ -113,25 +113,6 @@
    "f": "Pic du bloc : la plus longue sortie, avec une fin à 5:30.",
    "s": [
     {
-     "d": "2026-12-29",
-     "t": "F",
-     "km": 8,
-     "du": "≈ 59 min",
-     "ti": "8 km facile",
-     "obj": "8 km sous 160 bpm",
-     "st": [
-      "Tout sous 160 bpm"
-     ],
-     "c": {
-      "km": 9,
-      "du": "≈ 1 h 06",
-      "ti": "9 km facile",
-      "st": [
-       "Tout sous 160 bpm"
-      ]
-     }
-    },
-    {
      "d": "2026-12-30",
      "t": "Q",
      "km": 9,
@@ -159,6 +140,20 @@
        "**Retour au calme** : 8 min de trot très lent, puis 5 min de marche"
       ]
      }
+    },
+    {
+     "d": "2027-01-01",
+     "t": "F",
+     "km": 6,
+     "du": "≈ 45 min",
+     "ti": "6 km facile",
+     "obj": "6 km sous 160 bpm",
+     "st": [
+      "Séance déplacée du 29 décembre et raccourcie de 2 km, pour mieux récupérer",
+      "Tout sous 160 bpm, entre 7:00 et 7:45/km. Marche 1 min dès 161",
+      "Jambes lourdes ou nuit trop courte : saute-la, sans la rattraper"
+     ],
+     "c": null
     },
     {
      "d": "2027-01-03",
