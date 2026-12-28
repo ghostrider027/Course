@@ -488,6 +488,7 @@ def synchroniser(base, cle):
                 sacs = {}
                 for v in (x or {}).get("heartRateValues") or []:
                     if len(v) > 1 and v[1]:
+                        base["profil"]["derniere"] = max(v[0], base["profil"].get("derniere") or 0)
                         d, q = quart(v[0])
                         if d == j.isoformat():
                             sacs.setdefault(q, []).append(v[1])
